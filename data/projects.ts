@@ -1,12 +1,11 @@
+
 /**
  * Central project data. Update this file and the site follows.
  *
  * Rules used here:
  *  - Only facts supplied by the author are written down.
- *  - Optional fields (problem, solution, contribution, technologies, features,
- *    challenges, lessons, screenshots, github, demo) are simply hidden in the
- *    UI until you fill them in.
- *  - `status` uses neutral labels. Only use "Completed" once it is verified.
+ *  - Optional fields are simply hidden in the UI until filled in.
+ *  - `status` uses neutral labels. Only use "Completed" once verified.
  */
 
 export type ProjectCategory =
@@ -29,9 +28,7 @@ export interface Project {
   summary: string;
   categories: ProjectCategory[];
   status: ProjectStatus;
-  /** Shown as a larger editorial row when true. */
   featured?: boolean;
-  /** Where the project came from, e.g. a course. */
   context?: string;
   modules?: string[];
   problem?: string;
@@ -41,7 +38,6 @@ export interface Project {
   features?: string[];
   challenges?: string;
   lessons?: string;
-  /** Paths under /public, e.g. "/projects/library-1.png". Empty shows a placeholder. */
   screenshots?: { src: string; alt: string }[];
   github?: string;
   demo?: string;
@@ -80,6 +76,12 @@ export const projects: Project[] = [
       "Coding support",
       "Authorized computer control",
     ],
+    screenshots: [
+      {
+        src: "/projects/jarvis.jpeg",
+        alt: "AI Voice Assistant JARVIS interface",
+      },
+    ],
   },
   {
     slug: "sentinelx",
@@ -90,6 +92,12 @@ export const projects: Project[] = [
     status: "Concept",
     featured: true,
     modules: ["Overview", "Threat Center", "Investigation Workbench", "Phishing Lab"],
+    screenshots: [
+      {
+        src: "/projects/sentinelx.jpeg",
+        alt: "SentinelX security toolkit interface",
+      },
+    ],
   },
   {
     slug: "library-management-system",
@@ -100,6 +108,12 @@ export const projects: Project[] = [
     status: "Academic Project",
     featured: true,
     context: "Developed as part of an ITC project.",
+    screenshots: [
+      {
+        src: "/projects/library-management-system.jpeg",
+        alt: "Library Management System interface",
+      },
+    ],
   },
   {
     slug: "global-event-intelligence-system",
